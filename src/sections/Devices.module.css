@@ -1,0 +1,280 @@
+.section {
+  padding: clamp(88px, 11vw, 124px) 0;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(0, 240, 204, 0.09), transparent 36%),
+    radial-gradient(circle at 85% 8%, rgba(229, 168, 58, 0.1), transparent 40%),
+    var(--bg2);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: clamp(34px, 6vw, 70px);
+}
+
+.header :global(.sec-tag.center) {
+  justify-content: center;
+  display: inline-flex;
+}
+
+.header :global(.sec-sub) {
+  margin: 0 auto;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.25fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.showcase {
+  position: relative;
+}
+
+.shell {
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(15, 30, 56, 0.96), rgba(8, 20, 38, 0.96));
+  padding: 24px;
+  overflow: hidden;
+  position: relative;
+}
+
+.shellGlow {
+  position: absolute;
+  inset: auto -30% -30% auto;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 168, 58, 0.3), rgba(229, 168, 58, 0));
+  pointer-events: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 240, 204, 0.35);
+  background: rgba(0, 240, 204, 0.12);
+  color: rgba(237, 255, 251, 0.95);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 6px 10px;
+  margin-bottom: 16px;
+}
+
+.shell h3 {
+  font-family: var(--disp);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.7px;
+  margin-bottom: 10px;
+}
+
+.shell p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.62;
+  margin-bottom: 18px;
+}
+
+.signalGrid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.signalItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.signalItem svg {
+  color: var(--gold2);
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.statusRail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.statusRail div {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(3, 8, 15, 0.55);
+  padding: 10px;
+}
+
+.kicker {
+  display: block;
+  color: var(--muted2);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.statusRail strong {
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  font-family: var(--disp);
+  color: #fff;
+}
+
+.cards {
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  background: linear-gradient(180deg, rgba(10, 22, 40, 0.94), rgba(7, 16, 30, 0.96));
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 168, 58, 0.4);
+  background: linear-gradient(180deg, rgba(15, 30, 56, 0.96), rgba(8, 19, 36, 0.98));
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.iconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(229, 168, 58, 0.33);
+  background: rgba(229, 168, 58, 0.12);
+  color: var(--gold3);
+  flex-shrink: 0;
+}
+
+.iconWrap svg {
+  width: 18px;
+  height: 18px;
+}
+
+.card h3 {
+  font-family: var(--disp);
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.card ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.card li svg {
+  color: var(--cyan);
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase {
+    order: 2;
+  }
+
+  .cards {
+    order: 1;
+  }
+
+  .statusRail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .shell,
+  .card {
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .signalItem {
+    font-size: 12px;
+  }
+
+  .statusRail {
+    grid-template-columns: 1fr;
+  }
+
+  .statusRail strong {
+    font-size: 16px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 13px;
+  }
+
+  .cardTop {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .statusRail {
+    grid-template-columns: 1fr;
+  }
+
+  .shell h3 {
+    font-size: clamp(20px, 7vw, 26px);
+  }
+
+  .card,
+  .shell {
+    padding: 14px;
+  }
+}

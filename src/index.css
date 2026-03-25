@@ -1,0 +1,308 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg:    #03080f;
+  --bg2:   #060e1c;
+  --bg3:   #0a1628;
+  --bg4:   #0e1f38;
+
+  --gold:  #c4891f;
+  --gold2: #e5a83a;
+  --gold3: #f8cf6e;
+  --glow:  rgba(196,137,31,.38);
+
+  --cyan:  #00f0cc;
+  --cyan2: #00c4a8;
+
+  --blue:  #2463eb;
+  --blue2: #5b96f7;
+
+  --purple:#8b5cf6;
+
+  --muted: rgba(255,255,255,.44);
+  --muted2:rgba(255,255,255,.22);
+  --muted3:rgba(255,255,255,.09);
+  --muted4:rgba(255,255,255,.05);
+
+  --border: rgba(255,255,255,.07);
+  --bord2:  rgba(255,255,255,.13);
+
+  --disp:'Syne',sans-serif;
+  --body:'DM Sans',sans-serif;
+  --r:14px; --rl:20px; --rxl:28px;
+}
+
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:#fff;font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none}
+
+/* Noise */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.5}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(196,137,31,.4);border-radius:3px}
+::selection{background:rgba(196,137,31,.28);color:#fff}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--body)}
+img{display:block;max-width:100%}
+
+/* Utilities */
+.si{max-width:1280px;margin:0 auto;padding:0 60px}
+.grad{background:linear-gradient(135deg,var(--gold) 0%,var(--gold3) 55%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
+.sec-tag::before,.sec-tag::after{content:'';display:block;width:20px;height:1px;background:var(--gold2)}
+.sec-tag.center{justify-content:center}
+.sec-title{font-family:var(--disp);font-size:clamp(34px,4vw,56px);font-weight:800;line-height:1.07;letter-spacing:-1.8px;margin-bottom:18px}
+.sec-sub{font-size:17px;color:var(--muted);line-height:1.68;font-weight:300;max-width:560px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){.si{padding:0 20px}}
+@media(max-width:768px){body{cursor:auto}}
+
+@media (max-width: 1100px) {
+  .sp-products,
+  .sp-security,
+  .sp-developers,
+  .sp-whyus,
+  .sp-contact,
+  .sp-faq {
+    padding: 96px 0 !important;
+  }
+
+  .sp-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .sp-security-grid,
+  .sp-developers-grid,
+  .sp-contact-grid,
+  .sp-faq-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .sp-security-grid > .reveal:nth-child(2) {
+    height: 400px !important;
+  }
+
+  .sp-whyus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .sp-footer {
+    padding: 60px 24px 32px !important;
+  }
+
+  .sp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .sp-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .sp-stats-grid > div {
+    padding: 38px 24px !important;
+  }
+
+  .sp-stats-grid > div > div:first-child {
+    font-size: 42px !important;
+  }
+
+  .sp-products-tabs button {
+    padding: 10px 16px !important;
+    font-size: 12px !important;
+  }
+
+  .sp-products-grid > div {
+    padding: 24px !important;
+  }
+
+  .sp-products-grid > div h3 {
+    font-size: 16px !important;
+  }
+
+  .sp-security-grid > .reveal:nth-child(2) {
+    height: 340px !important;
+  }
+
+  .sp-whyus-grid {
+    gap: 14px !important;
+  }
+
+  .sp-whyus-grid > div {
+    padding: 22px 18px !important;
+  }
+
+  .sp-faq-grid > div button span:first-child {
+    font-size: 13px !important;
+  }
+
+  .sp-footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .sec-title {
+    font-size: clamp(30px, 9vw, 42px) !important;
+    letter-spacing: -1.2px !important;
+  }
+
+  .sec-sub {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+
+  .sp-partners {
+    padding: 56px 0 !important;
+  }
+
+  .sp-partners .si > div {
+    gap: 8px !important;
+  }
+
+  .sp-partners .si > div > div {
+    padding: 10px 14px !important;
+    font-size: 12px !important;
+  }
+
+  .sp-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .sp-stats-grid > div {
+    padding: 30px 20px !important;
+  }
+
+  .sp-stats-grid > div > div:first-child {
+    font-size: 34px !important;
+  }
+
+  .sp-products,
+  .sp-security,
+  .sp-developers,
+  .sp-whyus,
+  .sp-contact,
+  .sp-faq {
+    padding: 80px 0 !important;
+  }
+
+  .sp-products-grid,
+  .sp-whyus-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .sp-products-tabs {
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+  }
+
+  .sp-products-tabs button {
+    white-space: nowrap;
+  }
+
+  .sp-security-grid > .reveal:nth-child(2) {
+    height: 300px !important;
+  }
+
+  .sp-security button {
+    padding: 16px 0 !important;
+    gap: 14px !important;
+  }
+
+  .sp-security button > div:first-child {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 11px !important;
+  }
+
+  .sp-developers-grid pre {
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+
+  .sp-contact form {
+    padding: 22px !important;
+    gap: 12px !important;
+  }
+
+  .sp-contact form input,
+  .sp-contact form select,
+  .sp-contact form textarea,
+  .sp-contact form button {
+    font-size: 13px !important;
+  }
+
+  .sp-faq-grid {
+    gap: 28px !important;
+  }
+
+  .sp-footer {
+    padding: 48px 20px 28px !important;
+  }
+
+  .sp-footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+    margin-bottom: 30px !important;
+  }
+
+  .sp-footer p {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .si {
+    padding: 0 14px !important;
+  }
+
+  .sp-products,
+  .sp-security,
+  .sp-developers,
+  .sp-whyus,
+  .sp-contact,
+  .sp-faq {
+    padding: 68px 0 !important;
+    overflow-x: clip;
+  }
+
+  .sp-products-tabs {
+    gap: 8px !important;
+  }
+
+  .sp-products-tabs button {
+    padding: 8px 12px !important;
+    font-size: 11px !important;
+  }
+
+  .sp-product-card,
+  .sp-products-grid > div {
+    border-radius: 14px !important;
+    padding: 18px !important;
+  }
+
+  .sp-security-grid,
+  .sp-contact-grid,
+  .sp-faq-grid,
+  .sp-developers-grid {
+    gap: 26px !important;
+  }
+
+  .sp-contact form {
+    border-radius: 14px !important;
+  }
+
+  .sp-footer {
+    padding: 40px 14px 24px !important;
+  }
+}

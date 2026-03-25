@@ -1,0 +1,402 @@
+.section {
+  width: 100%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 56px;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.header.visible { opacity: 1; transform: translateY(0); }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 14px;
+  justify-content: center;
+}
+.tag::before, .tag::after {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--gold2);
+}
+
+.title {
+  font-family: var(--disp);
+  font-size: clamp(34px, 3.8vw, 54px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1.8px;
+  margin-bottom: 18px;
+}
+
+.sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 560px;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+/* ── Canvas wrapper ── */
+.canvasWrap {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease 0.1s, transform 0.8s ease 0.1s;
+}
+.canvasWrap.visible { opacity: 1; transform: translateY(0); }
+
+.nodeLabels {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px 24px 0;
+}
+
+.nodeLabel {
+  font-family: var(--disp);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.statusDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  animation: statusPulse 1.5s ease infinite;
+  flex-shrink: 0;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.8); }
+}
+
+.statusText {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.statusState {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: rgba(255,255,255,0.62);
+}
+
+.statusAlert {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ef4444;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.25);
+  padding: 4px 12px;
+  border-radius: 100px;
+  animation: alertBlink 1s ease infinite;
+}
+
+.statusAlert svg {
+  width: 12px;
+  height: 12px;
+}
+
+.progressRail {
+  height: 2px;
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  width: 0;
+  transition: width 0.22s linear;
+  box-shadow: 0 0 22px currentColor;
+}
+
+@keyframes alertBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.explain {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(201,145,46,0.09), transparent 38%),
+    linear-gradient(180deg, rgba(10, 24, 44, 0.88), rgba(6, 16, 30, 0.86));
+  padding: 22px;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease 0.18s, transform 0.8s ease 0.18s;
+}
+
+.explain.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.explainMode {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.stepFocus {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px;
+  background: rgba(2, 8, 16, 0.46);
+  margin-bottom: 14px;
+}
+
+.stepFocusLabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted2);
+}
+
+.stepFocusTitle {
+  font-family: var(--disp);
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  color: #fff;
+}
+
+.stepFocusDesc {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  opacity: 0.56;
+  transition: border-color 0.25s, opacity 0.25s, background 0.25s;
+}
+
+.stepDone {
+  opacity: 0.92;
+  border-color: rgba(141, 246, 255, 0.18);
+}
+
+.stepActive {
+  opacity: 1;
+  border-color: rgba(201,145,46,0.3);
+  background: rgba(201,145,46,0.08);
+}
+
+.stepBlocked {
+  border-color: rgba(239,68,68,0.35);
+  background: rgba(239,68,68,0.09);
+}
+
+.stepDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+  background: var(--step-color, #fff);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--step-color, #fff) 60%, transparent);
+}
+
+.stepTitle {
+  font-size: 12px;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 2px;
+}
+
+.stepDesc {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ── Mode controls ── */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+}
+.controls.visible { opacity: 1; transform: translateY(0); }
+
+.modeBtn {
+  background: var(--bg3);
+  border: 1px solid var(--bord2);
+  color: var(--muted);
+  border-radius: 100px;
+  padding: 11px 26px;
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+
+.modeBtn:hover {
+  background: var(--bg4);
+  color: #fff;
+  border-color: var(--bord2);
+}
+
+.modeBtnActive {
+  background: var(--bg4);
+  border-color: var(--c, var(--gold2));
+  color: #fff;
+  box-shadow: 0 0 24px rgba(201,145,46,0.2);
+}
+
+@media (max-width: 900px) {
+  .nodeLabels {
+    display: none;
+  }
+
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statusBar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .statusState {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .modeBtn {
+    padding: 9px 16px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header { margin-bottom: 36px; }
+  .title { font-size: clamp(28px, 9vw, 40px); }
+  .sub { font-size: 15px; }
+  .nodeLabels { display: none; }
+  .canvasWrap { border-radius: 18px; margin-bottom: 18px; }
+  .statusBar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding: 12px 16px;
+  }
+  .statusDot { width: 7px; height: 7px; }
+  .statusText { font-size: 12px; }
+  .statusState {
+    margin-left: 0;
+    width: 100%;
+    order: 3;
+    font-size: 11px;
+  }
+  .statusAlert {
+    width: 100%;
+    justify-content: center;
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+  .explain {
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+  .explainMode { font-size: 12px; margin-bottom: 12px; }
+  .stepFocus { padding: 12px 14px; border-radius: 10px; }
+  .stepFocusLabel { font-size: 9px; }
+  .stepFocusTitle { font-size: 16px; }
+  .stepFocusDesc { font-size: 11px; }
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .step { padding: 10px; gap: 8px; border-radius: 8px; }
+  .stepDot { width: 8px; height: 8px; margin-top: 4px; }
+  .stepTitle { font-size: 11px; }
+  .stepDesc { font-size: 10px; }
+  .controls { gap: 8px; }
+  .modeBtn { padding: 8px 14px; font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+  .header { margin-bottom: 28px; }
+  .title { font-size: clamp(24px, 8vw, 34px); letter-spacing: -1.2px; }
+  .sub { font-size: 13px; }
+  .canvasWrap { border-radius: 14px; margin-bottom: 14px; }
+  .statusBar { padding: 10px 12px; }
+  .statusText { font-size: 11px; }
+  .statusState { font-size: 10px; }
+  .statusAlert { font-size: 10px; padding: 3px 8px; }
+  .explain { padding: 12px; border-radius: 12px; margin-bottom: 14px; }
+  .explainMode { font-size: 11px; margin-bottom: 10px; }
+  .stepFocus { padding: 10px 12px; }
+  .stepFocusLabel { font-size: 8px; }
+  .stepFocusTitle { font-size: 14px; }
+  .stepFocusDesc { font-size: 10px; }
+  .timeline { gap: 6px; }
+  .step { padding: 8px; gap: 6px; }
+  .stepDot { width: 6px; height: 6px; margin-top: 3px; }
+  .stepTitle { font-size: 10px; }
+  .stepDesc { font-size: 9px; }
+  .controls { gap: 6px; }
+  .modeBtn { padding: 7px 12px; font-size: 11px; border-radius: 50px; }
+}
+
+@media (max-width: 320px) {
+  .title { font-size: 22px; }
+  .sub { font-size: 12px; }
+  .canvasWrap { border-radius: 12px; }
+  .statusBar { padding: 8px 10px; }
+  .explain { padding: 10px; }
+  .modeBtn { padding: 6px 10px; font-size: 10px; }
+}
